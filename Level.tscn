@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvjhdb8thvtfj"]
+
+[ext_resource type="PackedScene" uid="uid://kdgxtaoy48hu" path="res://pair_of_meshes.tscn" id="1_w2jjr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o2dis"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_qw5mm"]
+sky_material = SubResource("ProceduralSkyMaterial_o2dis")
+
+[sub_resource type="Environment" id="Environment_rcf1b"]
+background_mode = 2
+sky = SubResource("Sky_qw5mm")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Level" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_rcf1b")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.21898)
+
+[node name="BigMeshes" parent="." instance=ExtResource("1_w2jjr")]
+transform = Transform3D(0.802672, 0.596421, 0, -0.596421, 0.802672, 0, 0, 0, 1, 0, 0.661216, 0)
+
+[node name="MediumMeshes" parent="." instance=ExtResource("1_w2jjr")]
+transform = Transform3D(0.700851, 0.18395, -0.024405, -0.122139, 0.529082, 0.480395, 0.139698, -0.460282, 0.542448, -2.49494, 0.226731, -0.649291)
+
+[node name="LittleMeshes" parent="." instance=ExtResource("1_w2jjr")]
+transform = Transform3D(0.18635, 1.86265e-09, 0.695467, 0, 0.72, -2.23517e-08, -0.695467, 2.98023e-08, 0.18635, 1, -1.20453, -5)

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://kdgxtaoy48hu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x5g0u"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_fb0bx"]
+
+[node name="PairOfMeshes" type="Node3D"]
+
+[node name="CubeMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.515145, -0.889104, 1.40418, -0.644766, 1.46186, 0.689084, -1.53183, -0.316316, -0.762261, 0.431711, 0.857557, -2.32953)
+mesh = SubResource("BoxMesh_x5g0u")
+
+[node name="SphereMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0858342, 0, -0.996309, 0, 1, 0, 0.996309, 0, 0.0858342, 1.03553, 0.836771, 0.162198)
+mesh = SubResource("SphereMesh_fb0bx")
